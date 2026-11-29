@@ -3,6 +3,7 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /api/
+Disallow: /draft/
 
 # AI Search Crawlers — explicitly allowed
 User-agent: GPTBot
@@ -30,6 +31,3 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://cmind.tech/sitemap.xml
-
-User-agent: *
-Disallow: /draft/
