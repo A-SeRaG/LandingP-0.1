@@ -1,5 +1,5 @@
 // CMind service worker. Bump CACHE_NAME on every deploy that changes cached files.
-const CACHE_NAME = 'cmind-v6';
+const CACHE_NAME = 'cmind-v7';
 const PRECACHE = ['/', '/ar/', '/team', '/ar/team', '/css/main.css', '/js/boot.js', '/js/main.js', '/assets/logo.png', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
