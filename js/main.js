@@ -31,18 +31,22 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ── MAGNETIC HOVER ──
-document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta, .track-card').forEach(el => {
+// ── MAGNETIC HOVER (buttons only, fine pointers, subtle) ──
+// Uses the CSS `translate` property via custom properties, so it never fights the
+// hover lift or the press scale that live in `transform` / `scale`.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach(el => {
   el.addEventListener('mousemove', function(e) {
-    const rect = this.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = (e.clientX - cx) * 0.25;
-    const dy = (e.clientY - cy) * 0.25;
-    this.style.transform = `translate(${dx}px, ${dy}px)`;
+    if (!finePointer.matches || reduceMotion.matches) return;
+    const r = this.getBoundingClientRect();
+    const clamp = v => Math.max(-6, Math.min(6, v));
+    this.style.setProperty('--mag-x', clamp((e.clientX - (r.left + r.width / 2)) * 0.12) + 'px');
+    this.style.setProperty('--mag-y', clamp((e.clientY - (r.top + r.height / 2)) * 0.12) + 'px');
   });
   el.addEventListener('mouseleave', function() {
-    this.style.transform = '';
+    this.style.removeProperty('--mag-x');
+    this.style.removeProperty('--mag-y');
   });
 });
 
@@ -182,6 +186,7 @@ const statsObserver = new IntersectionObserver(entries => {
       const nums = entry.target.querySelectorAll('.stat-num');
       nums.forEach(num => {
         if (num.dataset.static) return; // skip static values like "9–18"
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const target = parseInt(num.dataset.target || '98');
         const suffix = num.dataset.suffix || '';
         animateCounter(num, target, suffix);
@@ -193,17 +198,6 @@ const statsObserver = new IntersectionObserver(entries => {
 
 document.querySelector('#stats') && statsObserver.observe(document.querySelector('#stats'));
 
-// Fix last stat
-document.querySelector('[data-suffix="%"]').dataset.target = '98';
-
-// ── PARALLAX ON SCROLL ──
-window.addEventListener('scroll', () => {
-  const sy = window.scrollY;
-  const heroLogo = document.querySelector('.hero-logo');
-  if (heroLogo) {
-    heroLogo.style.transform = `translateY(${sy * 0.15}px) rotate(${sy * 0.02}deg)`;
-  }
-});
 
 // ── NAV SCROLL STYLE ──
 window.addEventListener('scroll', () => {
@@ -216,20 +210,6 @@ window.addEventListener('scroll', () => {
 });
 
 // ── TRACK CARDS TILT ──
-document.querySelectorAll('.track-card, .feature-card').forEach(card => {
-  card.addEventListener('mousemove', function(e) {
-    const rect = this.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const rx = ((e.clientY - cy) / rect.height) * -8;
-    const ry = ((e.clientX - cx) / rect.width) * 8;
-    this.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-  });
-  card.addEventListener('mouseleave', function() {
-    this.style.transform = '';
-  });
-});
-
 // ── ENROLLMENT MODAL ──
 const modal = document.getElementById('enrollModal');
 const modalClose = document.getElementById('modalClose');
@@ -356,11 +336,30 @@ formSubmit.addEventListener('click', async () => {
 });
 
 document.querySelectorAll('.founder-flip').forEach(card => {
-  card.addEventListener('click', function(e) {
-    // Don't flip when clicking LinkedIn
-    if (e.target.closest('.founder-li')) return;
-    this.classList.toggle('flipped');
+  const name = (card.querySelector('.founder-role-name') || {}).textContent || 'founder';
+  const front = card.querySelector('.founder-front');
+  const back = card.querySelector('.founder-back');
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  const sync = () => {
+    const flipped = card.classList.contains('flipped');
+    card.setAttribute('aria-pressed', String(flipped));
+    card.setAttribute('aria-label', (flipped ? 'Hide bio of ' : 'Show bio of ') + name.trim());
+    front.querySelectorAll('a').forEach(a => a.tabIndex = flipped ? -1 : 0);
+    back.querySelectorAll('a').forEach(a => a.tabIndex = flipped ? 0 : -1);
+    back.setAttribute('aria-hidden', String(!flipped));
+    front.setAttribute('aria-hidden', String(flipped));
+  };
+  const toggle = () => { card.classList.toggle('flipped'); sync(); };
+  card.addEventListener('click', e => {
+    if (e.target.closest('.founder-li')) return; // LinkedIn opens, card stays
+    toggle();
   });
+  card.addEventListener('keydown', e => {
+    if (e.target !== card) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  sync();
 });
 
 document.querySelectorAll('.track-card').forEach((card, i) => {
