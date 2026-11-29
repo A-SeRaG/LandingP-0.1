@@ -88,7 +88,7 @@ body.light footer { border-color: rgba(13,143,160,0.10); }
 body.light #stats { background: rgba(13,143,160,0.04); border-color: rgba(13,143,160,0.10); }
 body.light .stat-card { border-color: rgba(13,143,160,0.08); }
 body.light .marquee-wrap { background: rgba(13,143,160,0.03); border-color: rgba(13,143,160,0.08); }
-body.light #cta::before { background: radial-gradient(circle, rgba(13,143,160,0.10) 0%, transparent 70%); }
+body.light #contact::before { background: radial-gradient(circle, rgba(13,143,160,0.10) 0%, transparent 70%); }
 body.light .tracks-grid { background: rgba(13,143,160,0.05); border-color: rgba(13,143,160,0.10); }
 body.light .feature-card { border-color: rgba(13,143,160,0.10); background: rgba(255,255,255,0.85); }
 body.light .feature-card:hover { border-color: rgba(13,143,160,0.35); }
@@ -999,12 +999,12 @@ body.light .section-header .section-title {
   }
 
   /* ── CTA ── */
-  #cta {
+  #contact {
     padding: 10rem 4rem;
     text-align: center;
     position: relative; overflow: hidden;
   }
-  #cta::before {
+  #contact::before {
     content: '';
     position: absolute; top: 50%; left: 50%;
     transform: translate(-50%, -50%);
@@ -1556,7 +1556,7 @@ body.light .section-header .section-title {
     #path { padding: 5rem 2rem; }
     .path-container { grid-template-columns: 1fr; }
     .path-visual { display: none; }
-    #cta { padding: 5rem 2rem; }
+    #contact { padding: 5rem 2rem; }
     footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
   }
 
@@ -1997,3 +1997,126 @@ body.light .track-courses li { color: var(--muted); }
   #stats { grid-template-columns: 1fr; }
 }
 .milestone-num, body.light .milestone-num { opacity: 0.8; }
+
+/* ══════════════════════════════════════════════════════════════
+   SITE V2: company positioning, team page, Arabic (RTL)
+   ══════════════════════════════════════════════════════════════ */
+.page-section { padding: 8rem 4rem; }
+#team-hero { padding-top: 10rem; }
+.section-intro {
+  max-width: 640px; margin: 1.25rem auto 0;
+  color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+}
+.subhead {
+  margin: 4rem 0 0; text-align: center;
+  font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan);
+}
+.features-grid.grid-4 { grid-template-columns: repeat(4, 1fr); margin-top: 2rem; }
+.feature-title, .track-name, .founder-role-name { margin: 0; }
+.feature-desc { margin: 0; }
+.inline-link { color: var(--cyan); text-underline-offset: 3px; }
+
+ol.milestone-list { list-style: none; margin: 0; padding: 0; }
+.process-list {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  max-width: 1200px; margin: 4rem auto 0;
+}
+.process-list .milestone { flex-direction: column; align-items: flex-start; }
+.section-actions { justify-content: flex-start; margin-top: 2.5rem; }
+.section-actions.center { justify-content: center; margin-top: 3rem; }
+.path-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.path-lines line { stroke: rgba(0,245,255,0.15); stroke-width: 1; stroke-dasharray: 4 4; }
+
+/* hero trust row (was inline styles) */
+.hero-trust {
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+  margin-top: 2.5rem; flex-wrap: wrap; animation: fadeUp 1s ease both 1.3s;
+}
+.hero-trust-item { display: flex; align-items: center; gap: 0.6rem; }
+.hero-trust-item span:last-child {
+  font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
+}
+
+/* nav: language switch + log in */
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+.nav-lang, .nav-login {
+  color: var(--white); text-decoration: none; font-weight: 600;
+  transition: color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+.nav-lang {
+  font-family: 'Cairo', 'Rajdhani', sans-serif; font-size: 0.9rem;
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-login {
+  font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.6rem 1.1rem; border: 1px solid rgba(0,245,255,0.3);
+}
+.nav-lang:hover, .nav-login:hover { color: var(--cyan); border-color: var(--cyan); }
+.nav-links a[aria-current="page"] { color: var(--cyan); }
+
+/* mobile nav close (was inline styles) */
+#mobile-nav-close {
+  position: absolute; top: 1.5rem; right: 1.5rem; width: 44px; height: 44px;
+  background: transparent; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#mobile-nav-close span { display: block; width: 24px; height: 2px; background: var(--cyan); position: absolute; transform: rotate(45deg); }
+#mobile-nav-close span + span { transform: rotate(-45deg); }
+
+/* team teaser */
+.teaser { max-width: 760px; margin: 0 auto; text-align: center; }
+.teaser .section-intro { margin-bottom: 2rem; }
+.teaser-faces {
+  list-style: none; padding: 0; margin: 0 0 2.5rem;
+  display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+}
+.teaser-faces li { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; font-weight: 600; }
+
+/* skip link */
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 10000;
+  padding: 0.75rem 1rem; background: var(--cyan); color: var(--dark); font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (max-width: 1100px) {
+  .features-grid.grid-4, .process-list { grid-template-columns: repeat(2, 1fr); }
+  .nav-login { display: none; }
+}
+@media (max-width: 900px) {
+  .page-section { padding: 5rem 2rem; }
+  #team-hero { padding-top: 8rem; }
+  .section-actions { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .features-grid.grid-4, .process-list { grid-template-columns: 1fr; }
+}
+.mobile-nav-login { color: var(--cyan) !important; }
+
+/* ── ARABIC / RTL ──
+   Arabic letters must join, so letter-spacing is always 0, and the Latin display fonts
+   (Orbitron, Rajdhani, Exo 2) have no Arabic glyphs, so everything uses Cairo. */
+html[lang="ar"] body,
+html[lang="ar"] body *:not(.nav-brand):not(.footer-brand-name):not(.stat-num):not(.milestone-num):not(.avatar-placeholder):not(.avatar-placeholder-sm) {
+  font-family: 'Cairo', system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .nav-brand, html[lang="ar"] .footer-brand-name { font-family: 'Orbitron', sans-serif; }
+html[lang="ar"] .hero-title { line-height: 1.35; }
+html[lang="ar"] .section-title, html[lang="ar"] .cta-title { line-height: 1.4; }
+html[lang="ar"] .hero-sub, html[lang="ar"] .section-intro, html[lang="ar"] .feature-desc { line-height: 1.9; }
+html[dir="rtl"] #mobile-nav-close { right: auto; left: 1.5rem; }
+html[dir="rtl"] .skip-link { left: auto; right: 1rem; }
+html[dir="rtl"] .arrow { display: inline-block; transform: scaleX(-1); }
+html[dir="rtl"] .process-list .milestone, html[dir="rtl"] .milestone { text-align: right; }
+html[dir="rtl"] .nav-links a::after { left: auto; right: 0; }
+html[dir="rtl"] .track-courses li { border-left: 0; border-right: 1px solid rgba(0,245,255,0.15); }
+html[dir="rtl"] .course-badge { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .track-card::after { left: auto; right: 0; }
+html[dir="rtl"] .footer-nav-list a:hover { padding-left: 0; padding-right: 12px; }
+html[dir="rtl"] .footer-nav-list a::before { left: auto; right: -12px; }
+.nav-logo { text-decoration: none; }
+.process-list { max-width: none; }
+@media (max-width: 600px) { .hero-trust-divider { display: none; } .hero-trust { flex-direction: column; gap: 1rem; } }
+.milestone-content p { color: var(--muted); } body:not(.light) .milestone-content p { color: rgba(232,244,248,0.72); }

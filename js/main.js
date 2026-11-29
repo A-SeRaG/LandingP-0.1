@@ -218,120 +218,131 @@ const modalForm = document.getElementById('modalForm');
 const modalSuccess = document.getElementById('modalSuccess');
 
 function openModal() {
+  if (!modal) return;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 function closeModal() {
+  if (!modal) return;
   modal.classList.remove('open');
   document.body.style.overflow = '';
 }
 
 // All "Enroll" triggers
 document.querySelectorAll('[data-enroll]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openModal(); }));
-modalClose.addEventListener('click', closeModal);
-modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+modalClose && modalClose.addEventListener('click', closeModal);
+modal && modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-// ── FORMSPREE ENDPOINT ──
-// Replace YOUR_FORM_ID below with your Formspree form ID.
-// Create a free form at https://formspree.io → copy the ID from your endpoint URL.
-// Example: if your endpoint is https://formspree.io/f/xpwzabcd, your ID is xpwzabcd
-const FORMSPREE_ID = 'YOUR_FORM_ID';
+// ── CONTACT FORM ──
+// Sends to Formspree. If that fails (network, blocked, service down), the visitor gets a
+// pre-filled email to hello@cmind.tech instead, so no request is ever lost silently.
+const FORM_ENDPOINT = 'https://formspree.io/f/mjgllnob';
+const CONTACT_EMAIL = 'hello@cmind.tech';
+const IS_AR = document.documentElement.lang === 'ar';
+const T = IS_AR ? {
+  required: 'هذا الحقل مطلوب',
+  badEmail: 'اكتب بريدًا إلكترونيًا صحيحًا يحتوي على @',
+  sending: 'جارٍ الإرسال…',
+  failed: 'تعذّر الإرسال، سنفتح لك رسالة بريد جاهزة',
+  subject: { partner: 'طلب مشروع', student: 'طلب انضمام طالب', school: 'استفسار عن الأكاديمية' }
+} : {
+  required: 'This field is required',
+  badEmail: 'Write an email address with an @',
+  sending: 'Sending…',
+  failed: 'Could not send. Opening an email with your message instead',
+  subject: { partner: 'Project request', student: 'Student application', school: 'Academy enquiry' }
+};
 
-function showFieldError(id) {
+function showFieldError(id, msg) {
   const el = document.getElementById(id);
-  el.style.borderColor = '#ff4466';
-  el.style.boxShadow = '0 0 12px rgba(255,68,102,0.3)';
-
-  // Show error message below the field
-  let errMsg = el.nextElementSibling;
-  if (!errMsg || !errMsg.classList.contains('field-error')) {
+  if (!el) return;
+  el.setAttribute('aria-invalid', 'true');
+  let errMsg = el.parentNode.querySelector('.field-error');
+  if (!errMsg) {
     errMsg = document.createElement('span');
     errMsg.className = 'field-error';
-    errMsg.style.cssText = 'font-family:"Exo 2",sans-serif;font-size:0.75rem;color:#ff4466;margin-top:0.3rem;display:block;';
+    errMsg.id = id + '-err';
+    errMsg.setAttribute('role', 'alert');
+    el.setAttribute('aria-describedby', errMsg.id);
     el.parentNode.appendChild(errMsg);
   }
-  errMsg.textContent = 'This field is required';
-
-  setTimeout(() => {
-    el.style.borderColor = '';
-    el.style.boxShadow = '';
-    if (errMsg) errMsg.textContent = '';
-  }, 3000);
+  errMsg.textContent = msg || T.required;
+}
+function clearFieldErrors() {
+  if (!modalForm) return;
+  modalForm.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  modalForm.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
 }
 
-formSubmit.addEventListener('click', async () => {
-  const school   = document.getElementById('f-school').value.trim();
-  const contact  = document.getElementById('f-contact').value.trim();
-  const email    = document.getElementById('f-email').value.trim();
-  const phone    = document.getElementById('f-phone').value.trim();
-  const students = document.getElementById('f-students').value.trim();
-  const track    = document.getElementById('f-track').value;
-  const message  = document.getElementById('f-message').value.trim();
+// Buttons can preselect the request type: data-enroll="student"
+document.querySelectorAll('[data-enroll]').forEach(el => el.addEventListener('click', () => {
+  const type = el.getAttribute('data-enroll');
+  const select = document.getElementById('f-type');
+  if (type && select) { select.value = type; select.dispatchEvent(new Event('change')); }
+}));
+const typeSelect = document.getElementById('f-type');
+const orgGroup = document.getElementById('f-org-group');
+function syncType() {
+  if (!typeSelect || !orgGroup) return;
+  orgGroup.hidden = typeSelect.value === 'student';
+}
+typeSelect && typeSelect.addEventListener('change', syncType);
+syncType();
 
+const val = id => (document.getElementById(id) || { value: '' }).value.trim();
+
+formSubmit && formSubmit.addEventListener('click', async () => {
   // Honeypot: real users never see this field. Pretend success for bots, send nothing.
-  if (document.getElementById('f-website').value) {
+  if (val('f-website')) {
     modalForm.style.display = 'none';
     modalSuccess.classList.add('show');
     return;
   }
+  clearFieldErrors();
+  const data = {
+    type: val('f-type') || 'partner', name: val('f-name'), organization: val('f-org'),
+    email: val('f-email'), phone: val('f-phone'), message: val('f-message')
+  };
+  let firstBad = null;
+  const bad = (id, msg) => { showFieldError(id, msg); firstBad = firstBad || id; };
+  if (!data.name) bad('f-name');
+  if (!data.email) bad('f-email'); else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) bad('f-email', T.badEmail);
+  if (!data.message) bad('f-message');
+  if (firstBad) { document.getElementById(firstBad).focus(); return; }
 
-  let hasError = false;
-  if (!school)   { showFieldError('f-school');  hasError = true; }
-  if (!contact)  { showFieldError('f-contact'); hasError = true; }
-  if (!email)    { showFieldError('f-email');   hasError = true; }
-  if (hasError) return;
-
-  // Loading state
   const btnText = formSubmit.querySelector('span');
   const originalText = btnText.textContent;
   formSubmit.disabled = true;
-  btnText.textContent = 'Sending…';
-  formSubmit.style.opacity = '0.7';
-
+  btnText.textContent = T.sending;
+  const subject = `CMind · ${T.subject[data.type] || data.type} · ${data.organization || data.name}`;
   try {
-    const res = await fetch(`https://formspree.io/f/mjgllnob`, {
+    const res = await fetch(FORM_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        school_name:      school,
-        contact_person:   contact,
-        email:            email,
-        phone:            phone    || 'Not provided',
-        num_students:     students || 'Not provided',
-        interested_track: track    || 'Not specified',
-        message:          message  || 'No message',
-        _subject:         `CMind Demo Request — ${school}`
-      })
+      body: JSON.stringify({ ...data, language: IS_AR ? 'ar' : 'en', _subject: subject, _replyto: data.email })
     });
-
-    if (res.ok) {
-      modalForm.style.display = 'none';
-      modalSuccess.classList.add('show');
+    if (!res.ok) throw new Error('status ' + res.status);
+    modalForm.style.display = 'none';
+    modalSuccess.classList.add('show');
+    setTimeout(() => {
+      closeModal();
       setTimeout(() => {
-        closeModal();
-        setTimeout(() => {
-          modalForm.style.display = '';
-          modalSuccess.classList.remove('show');
-          // Reset form
-          ['f-school','f-contact','f-email','f-phone','f-students','f-message'].forEach(id => {
-            document.getElementById(id).value = '';
-          });
-          document.getElementById('f-track').value = '';
-        }, 500);
-      }, 3500);
-    } else {
-      const data = await res.json();
-      const errDetail = data.errors ? data.errors.map(e => e.message).join(', ') : 'Submission failed. Please try again or email us directly at hello@cmind.tech';
-      btnText.textContent = '⚠ ' + errDetail;
-      setTimeout(() => { btnText.textContent = originalText; }, 4000);
-    }
+        modalForm.style.display = '';
+        modalSuccess.classList.remove('show');
+        ['f-name', 'f-org', 'f-email', 'f-phone', 'f-message'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      }, 500);
+    }, 3500);
   } catch (err) {
-    btnText.textContent = '⚠ Network error — please try again';
-    setTimeout(() => { btnText.textContent = originalText; }, 4000);
+    // Fallback: the visitor's own email app, with everything they typed.
+    btnText.textContent = T.failed;
+    const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+    setTimeout(() => {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      btnText.textContent = originalText;
+    }, 1200);
   } finally {
     formSubmit.disabled = false;
-    formSubmit.style.opacity = '1';
   }
 });
 
@@ -344,7 +355,7 @@ document.querySelectorAll('.founder-flip').forEach(card => {
   const sync = () => {
     const flipped = card.classList.contains('flipped');
     card.setAttribute('aria-pressed', String(flipped));
-    card.setAttribute('aria-label', (flipped ? 'Hide bio of ' : 'Show bio of ') + name.trim());
+    card.setAttribute('aria-label', (document.documentElement.lang === 'ar' ? (flipped ? 'إخفاء نبذة ' : 'عرض نبذة ') : (flipped ? 'Hide bio of ' : 'Show bio of ')) + name.trim());
     front.querySelectorAll('a').forEach(a => a.tabIndex = flipped ? -1 : 0);
     back.querySelectorAll('a').forEach(a => a.tabIndex = flipped ? 0 : -1);
     back.setAttribute('aria-hidden', String(!flipped));
@@ -414,16 +425,17 @@ function applyTheme(mode) {
   if (mode === 'light') {
     document.body.classList.add('light');
     themeBtn.textContent = '☀️';
-    themeBtn.setAttribute('title', 'Switch to dark mode');
+    themeBtn.setAttribute('title', IS_AR ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode');
   } else {
     document.body.classList.remove('light');
     themeBtn.textContent = '🌙';
-    themeBtn.setAttribute('title', 'Switch to light mode');
+    themeBtn.setAttribute('title', IS_AR ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode');
   }
 }
 
 // Respect stored preference, then OS preference
-const stored = localStorage.getItem(STORAGE_KEY);
+let stored = null;
+try { stored = localStorage.getItem(STORAGE_KEY); } catch (_) {}
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 applyTheme(stored ? stored : (prefersDark ? 'dark' : 'light'));
 
