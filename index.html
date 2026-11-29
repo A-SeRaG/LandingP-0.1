@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/js/boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Basic SEO -->
 <meta name="description" content="CMind is a B2B multi-tenant School LMS for Arabic and international schools. Manage courses, students, teachers, grades, and more — in Arabic and English." />
@@ -177,7 +178,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo" style="text-decoration:none;">
+  <a href="#hero" class="nav-logo" aria-label="CMind home" style="text-decoration:none;">
     <img src="./assets/logo.png" alt="CMind Logo" loading="lazy" decoding="async" width="50" height="50">
     <span class="nav-brand">CMind</span>
   </a>
@@ -209,12 +210,12 @@
   <a href="#founders" class="mobile-nav-link" data-mobile-link>Team</a>
   <a href="#main-footer" class="mobile-nav-link" data-mobile-link>Contact Us</a>
   <div class="mobile-nav-divider"></div>
-  <a href="#" class="mobile-nav-cta" data-enroll data-mobile-link>Enroll Your School →</a>
+  <a href="#cta" class="mobile-nav-cta" data-enroll data-mobile-link>Enroll Your School →</a>
 </div>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-eyebrow">next-generation learning management system</div>
+  <div class="hero-eyebrow">Learning platform for schools · Ages 9–18</div>
   <img class="hero-logo" src="./assets/logo.png" alt="CMind" loading="lazy" decoding="async">
   <h1 class="hero-title">
     <span class="glitch" data-text="YOUR SCHOOL.">The Future Aligned</span>
@@ -223,7 +224,7 @@
   </h1>
   <p class="hero-sub">An intelligent multi-track learning ecosystem built for tomorrow's creators, coders, engineers, and thinkers.</p>
   <div class="hero-actions">
-    <a href="#" class="btn-primary" data-enroll>
+    <a href="#cta" class="btn-primary" data-enroll>
       <span>Enroll Now</span>
       <span>→</span>
     </a>
@@ -272,11 +273,11 @@
 <!-- STATS -->
 <div id="stats">
   <div class="stat-card">
-    <div class="stat-num" data-target="10">0</div>
+    <div class="stat-num" data-target="10">10</div>
     <div class="stat-label">Learning Tracks</div>
   </div>
   <div class="stat-card" style="transition-delay:0.1s">
-    <div class="stat-num" data-target="30">0</div>
+    <div class="stat-num" data-target="30">30</div>
     <div class="stat-label">Unique Courses</div>
   </div>
   <div class="stat-card" style="transition-delay:0.2s">
@@ -284,7 +285,7 @@
     <div class="stat-label">Age Range Served</div>
   </div>
   <div class="stat-card" style="transition-delay:0.3s">
-    <div class="stat-num" data-suffix="%">0</div>
+    <div class="stat-num" data-target="98" data-suffix="%">98%</div>
     <div class="stat-label">Student Satisfaction</div>
   </div>
 </div>
@@ -409,7 +410,7 @@
     <div class="feature-card">
       <div class="feature-glyph">🏆</div>
       <div class="feature-title">Points & Rewards System</div>
-      <div class="feature-desc">Students earn points for every achievement, unlocking badges, certificates, and recognition on the school leaderboard.</div>
+      <div class="feature-desc">Students earn points for every lesson and assessment, and collect badges, certificates and a place on the school leaderboard.</div>
     </div>
     <div class="feature-card" style="transition-delay:0.1s">
       <div class="feature-glyph">💬</div>
@@ -474,7 +475,7 @@
     <div class="path-text reveal-right">
       <div class="section-tag">Your Journey</div>
       <h3>From <em>Zero</em> to<br>Future-Ready</h3>
-      <p>Every student begins somewhere. CMind's progressive learning paths ensure no one gets left behind — and no one stops growing.</p>
+      <p>Every student begins somewhere. CMind's progressive learning paths ensure no one gets left behind, and no one stops growing.</p>
       <div class="milestone-list">
         <div class="milestone" style="transition-delay:0.1s">
           <div class="milestone-num">01</div>
@@ -647,9 +648,9 @@
   <div class="reveal">
     <div class="section-tag" style="margin:0 auto 2rem;display:inline-block">Ready to Begin?</div>
     <h2 class="cta-title">The Future Belongs<br>to <span>Prepared Minds</span></h2>
-    <p class="cta-sub">Join CMind today and unlock a universe of structured, progressive, hands-on learning across every domain that matters.</p>
+    <p class="cta-sub">Give your students hands-on tracks in programming, robotics and AI, taught in Arabic or English, with every lesson and grade in one platform.</p>
     <div class="hero-actions">
-      <a href="#" class="btn-primary" data-enroll>Enroll NOW <span>→</span></a>
+      <a href="#cta" class="btn-primary" data-enroll>Enroll NOW <span>→</span></a>
       <a href="#tracks" class="btn-secondary">Browse All Tracks</a>
     </div>
     <p class="cta-note">We'll respond within 24 hours · No commitment required</p>
@@ -707,7 +708,7 @@
         <li><a href="#founders">About Us</a></li>
         <li><a href="#founders">Our Team</a></li>
         <li><a href="#features">Platform Features</a></li>
-        <li><a href="#" data-enroll>Partner Schools</a></li>
+        <li><a href="#cta" data-enroll>Partner Schools</a></li>
         <li><a href="mailto:hello@cmind.tech?subject=Careers%20at%20CMind">Careers</a></li>
       </ul>
     </div>
@@ -836,7 +837,7 @@
 
     <div class="modal-success" id="modalSuccess">
       <div class="success-icon">✅</div>
-      <div class="success-title">Request Sent!</div>
+      <div class="success-title">Request sent.</div>
       <p class="success-msg">Thank you for reaching out. Our team will contact you within 24 hours to discuss how CMind can power your school.</p>
     </div>
   </div>
