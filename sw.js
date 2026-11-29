@@ -1,6 +1,6 @@
 // CMind service worker. Bump CACHE_NAME on every deploy that changes cached files.
-const CACHE_NAME = 'cmind-v4';
-const PRECACHE = ['/', '/css/main.css', '/js/boot.js', '/js/main.js', '/assets/logo.png', '/manifest.json'];
+const CACHE_NAME = 'cmind-v5';
+const PRECACHE = ['/', '/ar/', '/team', '/ar/team', '/css/main.css', '/js/boot.js', '/js/main.js', '/assets/logo.png', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
   // allSettled: one missing file must never abort the whole install
@@ -24,6 +24,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // never touch third-party (Formspree, Google Fonts)
+  if (url.pathname.startsWith('/lms')) return; // the LMS demo is its own app with hashed files
 
   // Pages: network first so deploys show up immediately; cache is the offline fallback
   if (request.mode === 'navigate') {
@@ -33,7 +34,7 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(request, copy)); }
           return res;
         })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match('/')))
+        .catch(() => caches.match(request).then((hit) => hit || caches.match(url.pathname.startsWith('/ar') ? '/ar/' : '/')))
     );
     return;
   }

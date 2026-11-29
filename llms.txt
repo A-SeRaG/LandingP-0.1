@@ -1,37 +1,32 @@
-# CMind LMS
+# CMind
 
-> CMind is a B2B multi-tenant School Learning Management System (LMS) built for educational institutions in the Arab world, with full Arabic RTL and English LTR support.
+> CMind is a tech solutions company in Cairo, Egypt. It builds AI-powered software for partners (companies, startups, schools, universities, NGOs and government) with teams of undergraduate Egyptian students, and it trains those teams itself.
 
-## What is CMind?
+## What CMind does
 
-CMind (https://cmind.tech) is a cloud-based LMS platform that enables schools and educational organizations to manage courses, students, teachers, assignments, and performance tracking — all in one place.
+- Builds AI-powered software: AI features and automation, web applications, mobile apps, UI and graphic design, and learning platforms.
+- Products are built in Arabic, English or both, with right-to-left layouts from the start.
+- Gives undergraduate students paid projects and gigs, so they gain early income and real work experience.
+- Prepares its teams with a hybrid curriculum in tech, entrepreneurship, critical thinking and art.
+- Runs CMind Academy: coding, robotics and AI tracks for school students aged 9 to 18.
+- Runs its own learning platform (LMS) with points and badges. A demo with sample data is at https://cmind.tech/lms/
 
-## Key Features
+## Pages
 
-- Multi-tenant architecture: each school gets its own isolated workspace
-- Arabic RTL + English LTR full internationalization (i18n)
-- Student points and rewards system
-- Teacher rating system
-- Real-time notifications via Socket.io
-- Course management, assignment tracking, and grading tools
-- Secure authentication with JWT (httpOnly cookies)
-- File uploads via AWS S3
-- Email notifications via Gmail
-- Light and dark mode support
+- Home (English): https://cmind.tech/
+- Home (Arabic): https://cmind.tech/ar/
+- Team: https://cmind.tech/team
+- Team (Arabic): https://cmind.tech/ar/team
+- LMS demo: https://cmind.tech/lms/
 
-## Who is CMind for?
+## Founders
 
-- K-12 schools and private educational centers
-- Educational technology companies
-- School administrators, teachers, and students
+- Ahmed Serag: CEO, CTO and Head of Education
+- Omar Walid: COO, CFO and Head of HR
+- Mariam Samir: CMO, Senior Sales and Head of B2B
 
-## Technology
+## Contact
 
-CMind is built on a modern stack:
-- Frontend: React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Zustand
-- Backend: Node.js, Express, PostgreSQL (Supabase), Socket.io
-
-## Contact & Links
-
-- Website: https://cmind.tech
-- Platform: https://app.cmind.tech (if applicable)
+- Email: hello@cmind.tech
+- Location: Cairo, Egypt
+- Hours: Sunday to Thursday, 9 AM to 5 PM (Cairo time)
