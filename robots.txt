@@ -30,3 +30,6 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://cmind.tech/sitemap.xml
+
+User-agent: *
+Disallow: /draft/
