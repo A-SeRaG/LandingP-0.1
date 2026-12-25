@@ -1067,7 +1067,9 @@ body.light .section-header .section-title {
 
   .founders-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* Centered cards of the same width, however many founders there are. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+    justify-content: center;
     gap: 2rem;
     margin-top: 5rem;
   }
