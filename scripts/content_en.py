@@ -11,7 +11,7 @@ T = {
     # nav
     "nav": [("#services", "Services"), ("#process", "How we work"), ("#students", "Students"), ("#academy", "Academy")],
     "nav_team": "Team", "nav_login": "Log in", "nav_cta": "Start a project",
-    "skip": "Skip to content", "menu_open": "Open navigation", "menu_close": "Close navigation", "theme": "Toggle light or dark mode",
+    "skip": "Skip to content", "menu_open": "Open navigation", "menu_close": "Close navigation", "theme": "Dark mode",
     "home_label": "CMind home",
     # hero
     "hero_eyebrow": "AI software studio · Cairo, Egypt",

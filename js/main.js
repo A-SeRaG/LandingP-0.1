@@ -422,15 +422,9 @@ const themeBtn = document.getElementById('theme-toggle');
 const STORAGE_KEY = 'cmind-theme';
 
 function applyTheme(mode) {
-  if (mode === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = '☀️';
-    themeBtn.setAttribute('title', IS_AR ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode');
-  } else {
-    document.body.classList.remove('light');
-    themeBtn.textContent = '🌙';
-    themeBtn.setAttribute('title', IS_AR ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode');
-  }
+  // The switch is "Dark mode": on in dark, off in light. The thumb's sun/moon comes from CSS.
+  document.body.classList.toggle('light', mode === 'light');
+  themeBtn.setAttribute('aria-checked', String(mode !== 'light'));
 }
 
 // Respect stored preference, then OS preference
