@@ -81,7 +81,7 @@ T = {
     ],
     # team teaser
     "teaser_tag": "Who we are", "teaser_title": "The minds behind <em>CMind</em>",
-    "teaser_text": "CMind was founded in Cairo by three founders who teach, build and run the company with our student teams.",
+    "teaser_text": "CMind was founded in Cairo by two founders who teach, build and run the company with our student teams.",
     "teaser_cta": "Meet the team",
     # cta
     "cta_tag": "Let's work together", "cta_title": "Have a project?<br>Want to <span>join a team</span>?",
@@ -121,8 +121,6 @@ T = {
          "A technologist and educator who builds scalable learning systems. Ahmed leads CMind's technical architecture and the curriculum behind every track."),
         ("OW", "Omar Walid", ["COO", "CFO", "Head of HR"], "https://www.linkedin.com/in/omar-walid-02233936a/",
          "An operations leader who keeps CMind running. Omar oversees financial planning, company growth and the people who make up our teams."),
-        ("MS", "Mariam Samir", ["CMO", "Senior Sales", "Head of B2B"], "https://www.linkedin.com/in/mariam-samir-ai/",
-         "Mariam leads CMind's brand, partnerships and B2B growth, working with the companies, schools and organizations we build for."),
     ],
     "join_title": "Want to work <span>with us</span>?", "join_sub": "Partners start a project. Students join a team.",
 }
